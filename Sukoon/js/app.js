@@ -1490,6 +1490,7 @@
       var x = 0; C.reciters.forEach(function (r, j) { if (r.id === S.reciter) x = j; });
       S.reciter = C.reciters[(x + 1) % C.reciters.length].id; saveSettings();
       if (track && track.n) playTrack({ n: track.n, list: track.list, auto: true }, 0);
+      updateSukoonPlayer();
     } else {                // blue: what happens after a surah
       S.afterSurah = cyc(AFTER.map(function (a) { return a[0]; }), S.afterSurah, 1); saveSettings();
     }
@@ -1748,7 +1749,7 @@
   $('quranBtn').onclick = function () { hIdx = 0; openQuran(); };
   $('qCount').onclick = function (e) { for (var t = e.target; t && t !== this; t = t.parentNode) if (t.getAttribute && t.getAttribute('data-i') != null) { quranOpt(+t.getAttribute('data-i')); paintQuran(); return; } };
   $('gear').onclick = function () { hIdx = 1; openSettings(); };
-  $('recitersBtn').onclick = function () { openQuran(); };
+  $('recitersBtn').onclick = function () { openQuran(); qZone = 'opts'; qOpt = 2; paintQuran(); };
   $('skPrev').onclick = function () { if (track && track.n) stepSurah(-1); else playSurah(66); };
   $('skNext').onclick = function () { if (track && track.n) stepSurah(1); else playSurah(68); };
   $('skPlay').onclick = function () { if (track && track.n === 67) togglePlay(); else if (track && track.n) togglePlay(); else playSurah(67); };
