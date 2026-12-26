@@ -16,7 +16,8 @@ public final class MishkatView extends View {
   p.setShader(new LinearGradient(0,0,0,900,sky,glow,Shader.TileMode.CLAMP));c.drawRect(0,0,1600,900,p);p.setShader(null);
   p.setShader(new RadialGradient(1260,scene==1?170:390,380,new int[]{0x99FFE8B4,0x33F3A45C,0x00F3A45C},null,Shader.TileMode.CLAMP));c.drawCircle(1260,390,380,p);p.setShader(null);
   p.setColor(scene==1?0xFFE4E9F4:0xFFFFD18A);c.drawCircle(1260,scene==1?180:390,scene==1?48:54,p);
-  p.setColor(scene==2?0x4488D5B0:0x55FFFFFF);for(int i=0;i<6;i++){float x=70+i*260,y=300+(i%3)*35;c.drawOval(x,y,x+210,y+24,p);c.drawOval(x+40,y-18,x+170,y+24,p);}\n  if(scene==1){p.setColor(0xCCFFFFFF);for(int i=0;i<44;i++){float x=(i*137)%1580+8,y=(i*71)%280+24;c.drawCircle(x,y,(i%4==0)?2.4f:1.2f,p);}}
+  p.setColor(scene==2?0x4488D5B0:0x55FFFFFF);for(int i=0;i<6;i++){float x=70+i*260,y=300+(i%3)*35;c.drawOval(x,y,x+210,y+24,p);c.drawOval(x+40,y-18,x+170,y+24,p);}
+  if(scene==1){p.setColor(0xCCFFFFFF);for(int i=0;i<44;i++){float x=(i*137)%1580+8,y=(i*71)%280+24;c.drawCircle(x,y,(i%4==0)?2.4f:1.2f,p);}}
   Path far=new Path();far.moveTo(0,550);far.lineTo(180,390);far.lineTo(330,455);far.lineTo(520,310);far.lineTo(720,440);far.lineTo(930,290);far.lineTo(1130,420);far.lineTo(1320,320);far.lineTo(1600,485);far.lineTo(1600,900);far.lineTo(0,900);far.close();
   p.setShader(new LinearGradient(0,300,0,760,0xFF53617A,0xFF1A2A40,Shader.TileMode.CLAMP));c.drawPath(far,p);p.setShader(null);
   p.setShader(new LinearGradient(0,590,0,900,0xCC344458,0xFF101F30,Shader.TileMode.CLAMP));c.drawRect(0,590,1600,900,p);p.setShader(null);
