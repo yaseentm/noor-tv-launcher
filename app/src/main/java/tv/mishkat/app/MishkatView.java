@@ -2,10 +2,10 @@ package tv.mishkat.app;
 import android.content.Context;import android.graphics.*;import android.view.*;import java.text.SimpleDateFormat;import java.util.*;
 public final class MishkatView extends View {
  interface Listener{void play();void previous();void next();void chooseSurah();void chooseReciter();void settings();}
- private Listener listener;private final Paint p=new Paint(3),t=new Paint(3);private Typeface amiri,plex;private int scene=0;private String city="إسطنبول",temp="--°",weather="الطقس المحلي",surah="سورة الملك",reciter="عبد الباسط عبد الصمد",status="";
+ private Listener listener;private final Paint p=new Paint(3),t=new Paint(3);private Typeface amiri,plex;private int scene=0;private String city="إسطنبول",temp="--°",weather="الطقس المحلي",hijri="التاريخ الهجري",surah="سورة الملك",reciter="عبد الباسط عبد الصمد",status="";
  private String[] prayer={"01:06 PM","03:24 PM","05:42 PM","07:02 PM","05:51 AM"},verse={"تَبَارَكَ","الَّذِي","بِيَدِهِ","الْمُلْكُ"};private int active=-1;private boolean playing=false;
  public MishkatView(Context c){super(c);setLayerType(View.LAYER_TYPE_SOFTWARE,null);setFocusable(true);try{amiri=Typeface.createFromAsset(c.getAssets(),"fonts/Amiri-Regular.ttf");plex=Typeface.createFromAsset(c.getAssets(),"fonts/IBMPlexSansArabic-Regular.ttf");}catch(Exception ignored){amiri=Typeface.create("serif",0);plex=Typeface.create("sans-serif",0);}}
- void setListener(Listener l){listener=l;}void setCity(String s){city=s;invalidate();}void setWeather(String a,String b){temp=a;weather=b;invalidate();}
+ void setListener(Listener l){listener=l;}void setCity(String s){city=s;invalidate();}void setHijriDate(String s){hijri=s;invalidate();}void setWeather(String a,String b){temp=a;weather=b;invalidate();}
  void setReciterName(String s){reciter=s;invalidate();}void setStatus(String s){status=s;invalidate();}
  void setPrayerTimes(String[] a){if(a!=null&&a.length>=5)for(int i=0;i<5;i++)prayer[i]=fmt(a[i]);invalidate();}
  private String fmt(String s){try{String[] a=s.split(":");int h=Integer.parseInt(a[0]),m=Integer.parseInt(a[1]);return String.format(Locale.US,"%d:%02d %s",h%12==0?12:h%12,m,h>=12?"PM":"AM");}catch(Exception e){return s;}}
@@ -32,7 +32,7 @@ public final class MishkatView extends View {
  }
  private void top(Canvas c){
   glass(c,95,28,375,140,52);t.setTypeface(plex);t.setTextAlign(Paint.Align.LEFT);t.setTextSize(45);t.setColor(Color.WHITE);c.drawText("☀  "+temp,132,88,t);t.setTypeface(Typeface.create("sans-serif",0));t.setTextSize(18);c.drawText(city+" · "+weather,134,119,t);
-  t.setTextAlign(Paint.Align.RIGHT);t.setTextSize(25);t.setColor(Color.WHITE);c.drawText(new SimpleDateFormat("dd MMMM yyyy",Locale.ENGLISH).format(new Date()),1325,62,t);t.setTypeface(Typeface.create(plex,Typeface.BOLD));t.setTextSize(31);c.drawText(new SimpleDateFormat("EEEE",new Locale("ar")).format(new Date()),1495,67,t);p.setColor(0xFFE9BD72);c.drawRect(1378,36,1381,101,p);t.setTypeface(plex);t.setTextSize(19);t.setColor(0xFFE9E9EF);c.drawText("التاريخ الهجري",1325,99,t);
+  t.setTextAlign(Paint.Align.RIGHT);t.setTextSize(25);t.setColor(Color.WHITE);c.drawText(new SimpleDateFormat("dd MMMM yyyy",Locale.ENGLISH).format(new Date()),1325,62,t);t.setTypeface(Typeface.create(plex,Typeface.BOLD));t.setTextSize(31);c.drawText(new SimpleDateFormat("EEEE",new Locale("ar")).format(new Date()),1495,67,t);p.setColor(0xFFE9BD72);c.drawRect(1378,36,1381,101,p);t.setTypeface(plex);t.setTextSize(19);t.setColor(0xFFE9E9EF);c.drawText(hijri,1325,99,t);
  }
  private void player(Canvas c){
   glass(c,225,397,1390,550,42);p.setColor(0x77FFFFFF);c.drawRect(397,423,399,525,p);c.drawRect(1147,423,1149,525,p);
