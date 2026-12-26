@@ -15,3 +15,6 @@ Prayer times use AlAdhan by selected city. Weather uses Open-Meteo. The city sel
 JDK 17, Android SDK 35 and Gradle 8.9:
 `gradle assembleDebug`
 APK: `app/build/outputs/apk/debug/app-debug.apk`
+
+
+Build pipeline: `.github/workflows/build-mishkat.yml`.
