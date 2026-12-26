@@ -326,6 +326,17 @@
         '</div><div class="t">' + fmtTime(tq, true) + '</div>' + (q === nx.p ? '<div class="c" id="stripCount"></div>' : '') + '</div>';
     }
     $('wStrip').innerHTML = sh;
+    // Three large prayer cards: previous, next and following, with the next prayer highlighted.
+    var daily = C.prayers.filter(function (p) { return !p.notPrayer; }), ni = 0;
+    for (var pi = 0; pi < daily.length; pi++) if (daily[pi].key === nx.p.key) ni = pi;
+    var first = Math.max(0, Math.min(ni - 1, daily.length - 3)), cards = '';
+    for (var ci = first; ci < first + 3; ci++) {
+      var cp = daily[ci], ct = cp.key === nx.p.key ? nx.t : times[cp.key], isNext = cp.key === nx.p.key;
+      var cIcon = cp.key === 'maghrib' || cp.key === 'isha' ? '<svg viewBox="0 0 80 80"><path d="M49 8A31 31 0 1 0 72 59 26 26 0 0 1 49 8Z"/></svg>' :
+        '<svg viewBox="0 0 80 80"><path d="M8 68h64v5H8zM16 64V34l9-12 9 12v30h-6V43h-6v21zM39 64V29l2-4 2 4v35zM48 64V37l12-12 12 12v27h-8V47H56v17zM57 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>';
+      cards += '<div class="sk-prayer' + (isNext ? ' is-next' : '') + '"><div class="sk-prayer-icon">' + cIcon + '</div><div class="sk-prayer-copy"><span class="sk-prayer-name">' + cp.ar + '</span><span class="sk-prayer-time">' + fmtTime(ct, true) + '</span>' + (isNext ? '<span class="sk-prayer-count" id="skPrayerCount"></span>' : '') + '</div></div>';
+    }
+    $('sukoonPrayerCards').innerHTML = cards;
     delete _txt.stripCount;
     // next-prayer chip
     $('nxName').innerHTML = (nj ? 'الجمعة' : nx.p.ar) + ' <span class="en">' + (nj ? 'Jumuah' : nx.p.en) + '</span>';
@@ -374,7 +385,7 @@
     tickOccasionCount(now);
     var left = Math.max(0, Math.floor((nx.t - now) / 1000));
     var cd = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left / 60) % 60) + ':' + pad(left % 60);
-    setText('nextCount', cd); setText('nxCount', cd); if ($('stripCount')) setText('stripCount', cd);
+    setText('nextCount', cd); setText('nxCount', cd); if ($('stripCount')) setText('stripCount', cd); if ($('skPrayerCount')) setText('skPrayerCount', 'متبقي ' + cd);
     checkAlert(now);
   }
 
@@ -1340,7 +1351,16 @@
     if (k === -1) S.qFav.push(n); else S.qFav.splice(k, 1);
     saveSettings();
   }
-  function audioChanged() { applyBody(); renderActions(); paintAudio(true); if (mode === 'quran') paintQuran(); }
+  function updateSukoonPlayer() {
+    var n = track && track.n ? track.n : 67, q = surah(n);
+    if (!q || !$('skSurahTitle')) return;
+    $('skSurahTitle').innerHTML = 'سورة ' + esc(q[1]);
+    $('skSurahText').innerHTML = n === 67 ? 'تبارك الذي بيده الملك' : esc(q[2]);
+    $('skReciter').innerHTML = esc(reciter().ar);
+    $('skPlay').innerHTML = isPlaying() ? PAUSE_IC : PLAY_IC;
+    $('skProgress').style.width = player && player.duration ? (100 * player.currentTime / player.duration).toFixed(2) + '%' : '0%';
+  }
+  function audioChanged() { applyBody(); renderActions(); paintAudio(true); updateSukoonPlayer(); if (mode === 'quran') paintQuran(); }
   // the now-playing bar on the home, the bar in the player, the card's progress line
   function paintAudio(force) {
     var bar = $('nowBar');
@@ -1353,7 +1373,7 @@
       '<span class="nb-text"><b>' + T(esc(tt[0]), esc(tt[1])) + '</b><small>' + (track.n ? T(esc(R.ar), esc(R.en)) + ' · ' : '') + fmtDur(sec) + (dur ? ' / ' + fmtDur(dur) : '') + '</small></span>' +
       '<span class="nb-line"><i style="width:' + pct + '%"></i></span>';
     $('occProg').style.width = pct + '%';
-    paintQBar();
+    paintQBar(); updateSukoonPlayer();
     if (track.n && Math.abs(sec - lastSaved) >= 10 && isPlaying()) remember();
   }
   (function wireAudio() {
@@ -1728,6 +1748,11 @@
   $('quranBtn').onclick = function () { hIdx = 0; openQuran(); };
   $('qCount').onclick = function (e) { for (var t = e.target; t && t !== this; t = t.parentNode) if (t.getAttribute && t.getAttribute('data-i') != null) { quranOpt(+t.getAttribute('data-i')); paintQuran(); return; } };
   $('gear').onclick = function () { hIdx = 1; openSettings(); };
+  $('recitersBtn').onclick = function () { openQuran(); };
+  $('skPrev').onclick = function () { if (track && track.n) stepSurah(-1); else playSurah(66); };
+  $('skNext').onclick = function () { if (track && track.n) stepSurah(1); else playSurah(68); };
+  $('skPlay').onclick = function () { if (track && track.n === 67) togglePlay(); else if (track && track.n) togglePlay(); else playSurah(67); };
+  updateSukoonPlayer();
   wireSettingsPointer();
   armIdle();
   applyAwake();
