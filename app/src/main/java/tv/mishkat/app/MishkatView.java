@@ -1,38 +1,26 @@
 package tv.mishkat.app;
-import android.content.Context;import android.graphics.*;import android.view.*;import java.text.SimpleDateFormat;import java.util.*;
+import android.content.Context;import android.graphics.*;import android.view.*;import java.io.InputStream;import java.text.SimpleDateFormat;import java.util.*;
 public final class MishkatView extends View {
  interface Listener{void play();void previous();void next();void chooseSurah();void chooseReciter();void settings();}
- private Listener listener;private final Paint p=new Paint(3),t=new Paint(3);private Typeface amiri,amiriBold,plex,clockTypeface,noorLight,noorRegular,noorBold;private int scene=0;private float parallax=0,parallaxY=0;private int focus=0;private long sceneChangedAt=System.currentTimeMillis();private String city="إسطنبول",temp="--°",weather="الطقس المحلي",hijri="التاريخ الهجري",surah="سورة الملك",reciter="عبد الباسط عبد الصمد",status="";
+ private Listener listener;private final Paint p=new Paint(3),t=new Paint(3);private Bitmap wallpaper;private Typeface amiri,amiriBold,plex,clockTypeface,noorLight,noorRegular,noorBold;private int scene=0;private float parallax=0,parallaxY=0;private int focus=0;private long sceneChangedAt=System.currentTimeMillis();private String city="إسطنبول",temp="--°",weather="الطقس المحلي",hijri="التاريخ الهجري",surah="سورة الملك",reciter="عبد الباسط عبد الصمد",status="";
  private String[] prayer={"01:06 PM","03:24 PM","05:42 PM","07:02 PM","05:51 AM"},verse={"تَبَارَكَ","الَّذِي","بِيَدِهِ","الْمُلْكُ"};private int active=-1;private boolean playing=false;
- public MishkatView(Context c){super(c);setLayerType(View.LAYER_TYPE_SOFTWARE,null);setFocusable(true);try{amiri=Typeface.createFromAsset(c.getAssets(),"fonts/Amiri-Regular.ttf");amiriBold=Typeface.create(amiri,Typeface.BOLD);plex=Typeface.createFromAsset(c.getAssets(),"fonts/IBMPlexSansArabic-Regular.ttf");noorLight=Typeface.createFromAsset(c.getAssets(),"fonts/Tajawal-Light.ttf");noorRegular=Typeface.createFromAsset(c.getAssets(),"fonts/Tajawal-Regular.ttf");noorBold=Typeface.createFromAsset(c.getAssets(),"fonts/Tajawal-Bold.ttf");clockTypeface=Typeface.createFromAsset(c.getAssets(),"fonts/Montserrat-Bold.ttf");}catch(Exception ignored){amiri=Typeface.create("serif",Typeface.NORMAL);amiriBold=Typeface.create(amiri,Typeface.BOLD);plex=Typeface.create("sans-serif",Typeface.NORMAL);noorLight=Typeface.create("sans-serif-light",Typeface.NORMAL);noorRegular=Typeface.create("sans-serif",Typeface.NORMAL);noorBold=Typeface.create("sans-serif",Typeface.BOLD);clockTypeface=Typeface.create("sans-serif",Typeface.BOLD);}}
+ public MishkatView(Context c){super(c);setLayerType(View.LAYER_TYPE_SOFTWARE,null);setFocusable(true);try{amiri=Typeface.createFromAsset(c.getAssets(),"fonts/Amiri-Regular.ttf");amiriBold=Typeface.create(amiri,Typeface.BOLD);plex=Typeface.createFromAsset(c.getAssets(),"fonts/IBMPlexSansArabic-Regular.ttf");noorLight=Typeface.createFromAsset(c.getAssets(),"fonts/Tajawal-Light.ttf");noorRegular=Typeface.createFromAsset(c.getAssets(),"fonts/Tajawal-Regular.ttf");noorBold=Typeface.createFromAsset(c.getAssets(),"fonts/Tajawal-Bold.ttf");clockTypeface=Typeface.createFromAsset(c.getAssets(),"fonts/Montserrat-Bold.ttf");}catch(Exception ignored){amiri=Typeface.create("serif",Typeface.NORMAL);amiriBold=Typeface.create(amiri,Typeface.BOLD);plex=Typeface.create("sans-serif",Typeface.NORMAL);noorLight=Typeface.create("sans-serif-light",Typeface.NORMAL);noorRegular=Typeface.create("sans-serif",Typeface.NORMAL);noorBold=Typeface.create("sans-serif",Typeface.BOLD);clockTypeface=Typeface.create("sans-serif",Typeface.BOLD);}try(InputStream in=c.getAssets().open("wallpapers/sakoon-sunset.jpg")){wallpaper=BitmapFactory.decodeStream(in);}catch(Exception ignored){}}
  void setListener(Listener l){listener=l;}void cycleScene(){scene=(scene+1)%3;sceneChangedAt=System.currentTimeMillis();invalidate();}void setParallax(float x){parallax=x;invalidate();}void setParallax(float x,float y){parallax=x;parallaxY=y;invalidate();}void setCity(String s){city=s;invalidate();}void setHijriDate(String s){hijri=s;invalidate();}void setWeather(String a,String b){temp=a;weather=b;invalidate();}
  void setReciterName(String s){reciter=s;invalidate();}void setStatus(String s){status=s;invalidate();}
  void setPrayerTimes(String[] a){if(a!=null&&a.length>=5)for(int i=0;i<5;i++)prayer[i]=fmt(a[i]);invalidate();}
  private String fmt(String s){try{String[] a=s.split(":");int h=Integer.parseInt(a[0]),m=Integer.parseInt(a[1]);return String.format(Locale.US,"%d:%02d %s",h%12==0?12:h%12,m,h>=12?"PM":"AM");}catch(Exception e){return s;}}
  void setRecitation(String s,String q,String v,String[] w,int a,boolean pl){surah=s;reciter=q;status=v;verse=w==null||w.length==0?new String[]{"بانتظار التلاوة"}:w;active=a;playing=pl;invalidate();}
- @Override protected void onDraw(Canvas c){super.onDraw(c);c.save();float scale=Math.min(getWidth()/1600f,getHeight()/900f);c.translate((getWidth()-1600f*scale)/2f,(getHeight()-900f*scale)/2f);c.scale(scale,scale);if(System.currentTimeMillis()-sceneChangedAt>300000L){scene=(scene+1)%3;sceneChangedAt=System.currentTimeMillis();}scene(c);clock(c);foreground(c);top(c);player(c);dua(c);prayers(c);bottom(c);drawFocus(c);c.restore();postInvalidateDelayed(500);}
+ @Override protected void onDraw(Canvas c){super.onDraw(c);c.save();float scale=Math.min(getWidth()/1600f,getHeight()/900f);c.translate((getWidth()-1600f*scale)/2f,(getHeight()-900f*scale)/2f);c.scale(scale,scale);if(System.currentTimeMillis()-sceneChangedAt>300000L){scene=(scene+1)%3;sceneChangedAt=System.currentTimeMillis();}scene(c);clock(c);top(c);player(c);dua(c);prayers(c);bottom(c);drawFocus(c);c.restore();postInvalidateDelayed(500);}
  private void scene(Canvas c){
-  int skyTop=scene==0?0xFF202D4A:scene==1?0xFF07152F:0xFF23434A;
-  int skyBottom=scene==0?0xFFEA9868:scene==1?0xFF293A68:0xFFD5A477;
-  p.setShader(new LinearGradient(0,0,0,610,skyTop,skyBottom,Shader.TileMode.CLAMP));c.drawRect(0,0,1600,900,p);p.setShader(null);
-  c.save();c.translate(parallax*.25f,parallaxY*.2f);
-  if(scene==1){p.setColor(0xDDF4F2FF);c.drawCircle(1265,185,49,p);p.setColor(0xFF26365B);c.drawCircle(1285,165,48,p);for(int i=0;i<90;i++){float x=(i*193)%1580+8,y=(i*83)%330+12;p.setColor((i%5==0)?0xFFFFE7B2:0xBBDDE7FF);c.drawCircle(x,y,(i%7==0)?2.4f:1.2f,p);}}
-  else {p.setShader(new RadialGradient(1260,385,340,new int[]{0xFFFFE7B2,0x99F5A45C,0x00F3A45C},null,Shader.TileMode.CLAMP));c.drawCircle(1260,385,340,p);p.setShader(null);p.setColor(0xFFFFE9C0);c.drawCircle(1260,385,scene==0?42:32,p);}
-  // layered clouds
-  for(int i=0;i<8;i++){float x=(i*245-80),y=285+(i%3)*49;p.setColor(scene==1?0x225D7199:0x44FFFFFF);c.drawOval(x,y,x+250,y+31,p);c.drawOval(x+55,y-22,x+190,y+35,p);}
-  // distant mountain range
-  Path ridge=new Path();ridge.moveTo(0,545);ridge.lineTo(145,440);ridge.lineTo(250,470);ridge.lineTo(390,365);ridge.lineTo(510,425);ridge.lineTo(680,286);ridge.lineTo(790,360);ridge.lineTo(930,310);ridge.lineTo(1080,410);ridge.lineTo(1220,335);ridge.lineTo(1390,425);ridge.lineTo(1600,360);ridge.lineTo(1600,610);ridge.lineTo(0,610);ridge.close();
-  p.setShader(new LinearGradient(0,280,0,620,0xFF718099,0xFF27384E,Shader.TileMode.CLAMP));c.drawPath(ridge,p);p.setShader(null);
-  Path snow=new Path();snow.moveTo(540,405);snow.lineTo(680,286);snow.lineTo(790,360);snow.lineTo(930,310);snow.lineTo(1080,410);snow.lineTo(1220,335);snow.lineTo(1390,425);p.setColor(0x99E4EAF1);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(5);c.drawPath(snow,p);p.setStyle(Paint.Style.FILL);
-  // lake and sunset reflection
-  p.setShader(new LinearGradient(0,575,0,900,0xFF30465B,0xFF071A2A,Shader.TileMode.CLAMP));c.drawRect(0,575,1600,900,p);p.setShader(null);
-  for(int i=0;i<42;i++){float y=610+i*6.4f,w=(i%6)*24+65+(y-610)*.55f;p.setColor(i%3==0?0x55FFD28C:0x3348A0B6);c.drawRoundRect(1260-w/2,y,1260+w/2,y+1.8f,2,2,p);}
-  // waterfall on the far right
-  p.setColor(0x6689C7D9);Path fall=new Path();fall.moveTo(1460,395);fall.quadTo(1510,475,1475,575);fall.lineTo(1550,575);fall.quadTo(1525,480,1585,395);fall.close();c.drawPath(fall,p);
-  p.setColor(0x99D8F1F4);p.setStrokeWidth(3);for(int i=0;i<8;i++){float x=1480+i*12;c.drawLine(x,435,x-12,560,p);}
-  // illuminated mosque on left shore
-  mosque(c,245,490,.82f);
-  c.restore();
+  if(wallpaper!=null&&!wallpaper.isRecycled()){
+   float sw=1600f/wallpaper.getWidth(),sh=900f/wallpaper.getHeight(),scale=Math.max(sw,sh);
+   float dw=wallpaper.getWidth()*scale,dh=wallpaper.getHeight()*scale;
+   RectF dst=new RectF((1600f-dw)/2f,(900f-dh)/2f,(1600f+dw)/2f,(900f+dh)/2f);
+   p.setFilterBitmap(true);p.setDither(true);c.drawBitmap(wallpaper,null,dst,p);
+   p.setShader(new LinearGradient(0,0,0,900,new int[]{0x33061120,0x11061120,0x44061120},new float[]{0f,.52f,1f},Shader.TileMode.CLAMP));c.drawRect(0,0,1600,900,p);p.setShader(null);
+  }else{
+   p.setShader(new LinearGradient(0,0,0,900,0xFF15243A,0xFF071522,Shader.TileMode.CLAMP));c.drawRect(0,0,1600,900,p);p.setShader(null);
+  }
  }
   private void clock(Canvas c){
   String time=new SimpleDateFormat("HH:mm",Locale.getDefault()).format(new Date());
