@@ -27,26 +27,6 @@ public final class MishkatView extends View {
   String time=new SimpleDateFormat("HH:mm",Locale.getDefault()).format(new Date());
   c.save();c.translate(parallax*.55f,parallaxY*.25f);
   float phase=(float)((SystemClock.uptimeMillis()-animStart)/1000.0);float breathe=1f+0.006f*(float)Math.sin(phase*0.75f);c.translate(820,285);c.scale(breathe,breathe);c.translate(-820,-285);
-  // Premium animated glass surface behind the main clock.
-  float glassPulse=(float)(0.5+0.5*Math.sin(phase*0.62f));
-  RectF clockGlass=new RectF(420,62,1220,426);
-  p.setStyle(Paint.Style.FILL);
-  p.setShader(new LinearGradient(420,62,1220,426,new int[]{0x3EFFFFFF,0x1FFFFFFF,0x18D9E7FF,0x2AFFFFFF},new float[]{0f,.36f,.72f,1f},Shader.TileMode.CLAMP));
-  p.setShadowLayer(34+5*glassPulse,0,13,0x5537A9D5);
-  c.drawRoundRect(clockGlass,48,48,p);p.clearShadowLayer();p.setShader(null);
-  p.setShader(new LinearGradient(420,62,420,426,0x44FFFFFF,0x08FFFFFF,Shader.TileMode.CLAMP));
-  c.drawRoundRect(clockGlass,48,48,p);p.setShader(null);
-  p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(2.2f);
-  p.setColor((int)(0x66+0x35*glassPulse)<<24|0x00FFFFFF);
-  c.drawRoundRect(clockGlass,48,48,p);
-  p.setStrokeWidth(1f);p.setColor(0x44FFFFFF);
-  c.drawRoundRect(new RectF(428,70,1212,418),42,42,p);p.setStyle(Paint.Style.FILL);
-  // A slow diagonal highlight glides across the glass without distracting from the digits.
-  float shineX=420+((phase*92f)%1120f)-420;
-  c.save();
-  Path glassClip=new Path();glassClip.addRoundRect(clockGlass,48,48,Path.Direction.CW);c.clipPath(glassClip);
-  p.setShader(new LinearGradient(shineX-180,90,shineX+180,390,new int[]{0x00FFFFFF,0x16FFFFFF,0x00FFFFFF},null,Shader.TileMode.CLAMP));
-  c.drawRect(420,62,1220,426,p);p.setShader(null);c.restore();
   t.setTypeface(clockTypeface);t.setTextScaleX(.94f);t.setTextSize(310);t.setTextAlign(Paint.Align.CENTER);t.setStyle(Paint.Style.FILL);
   t.setShader(new LinearGradient(0,75,0,390,0xF5FFFFFF,0xBDE9D8F4,Shader.TileMode.CLAMP));t.setShadowLayer(30+5*(float)Math.sin(phase*0.8f),0,6,0x99FFFFFF);
   c.drawText(time,820,340,t);t.clearShadowLayer();t.setShader(null);
