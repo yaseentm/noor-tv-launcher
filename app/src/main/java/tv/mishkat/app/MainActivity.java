@@ -8,8 +8,18 @@ public class MainActivity extends Activity implements QuranPlayer.Listener, Sens
  private final double[][] coords={{41.0082,28.9784},{37.0662,37.3833},{36.9914,35.3308},{39.9334,32.8597},{36.2021,37.1343},{36.34,43.13}};
  @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().getDecorView().setSystemUiVisibility(5894|1024|512|4096);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
   home=new MishkatView(this);setContentView(home);player=new QuranPlayer(this,this);sensors=(SensorManager)getSystemService(SENSOR_SERVICE);if(sensors!=null)accelerometer=sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
-  home.setListener(new MishkatView.Listener(){public void play(){if(player.isPrepared())player.toggle();else player.play(67);}public void previous(){player.play(Math.max(1,player.getSurah()-1));}public void next(){player.play(Math.min(114,player.getSurah()+1));}public void chooseSurah(){surahDialog();}public void chooseReciter(){reciterDialog();}public void settings(){cityDialog();}});
+  home.setListener(new MishkatView.Listener(){public void play(){if(player.isPrepared())player.toggle();else player.play(67);}public void previous(){player.play(Math.max(1,player.getSurah()-1));}public void next(){player.play(Math.min(114,player.getSurah()+1));}public void chooseSurah(){surahDialog();}public void chooseReciter(){reciterDialog();}public void settings(){settingsDialog();}});
   home.setCity(city);refreshPrayer();refreshWeather();player.setReciter(names[0]);player.play(67);
+ }
+ private void settingsDialog(){
+  final String[] items={"الموقع والطقس","اختيار القارئ","اختيار السورة","تحديث مواقيت الصلاة والطقس","تغيير المشهد"};
+  new AlertDialog.Builder(this).setTitle("إعدادات سكون").setItems(items,(d,w)->{
+   if(w==0)cityDialog();
+   else if(w==1)reciterDialog();
+   else if(w==2)surahDialog();
+   else if(w==3){refreshPrayer();refreshWeather();Toast.makeText(this,"جارٍ تحديث البيانات",Toast.LENGTH_SHORT).show();}
+   else if(w==4)home.cycleScene();
+  }).setNegativeButton("إغلاق",null).show();
  }
  private void reciterDialog(){new AlertDialog.Builder(this).setTitle("اختر القارئ").setItems(names,(d,w)->{home.setReciterName(names[w]);player.setReciter(names[w]);player.play(player.getSurah());}).show();}
  private void surahDialog(){EditText e=new EditText(this);e.setInputType(InputType.TYPE_CLASS_NUMBER);e.setHint("1 - 114");new AlertDialog.Builder(this).setTitle("اختر السورة").setView(e).setPositiveButton("تشغيل",(d,w)->{try{int n=Integer.parseInt(e.getText().toString());if(n>0&&n<115)player.play(n);}catch(Exception ignored){}}).setNegativeButton("إلغاء",null).show();}
