@@ -2,10 +2,10 @@ package tv.mishkat.app;
 import android.content.Context;import android.graphics.*;import android.view.*;import java.text.SimpleDateFormat;import java.util.*;
 public final class MishkatView extends View {
  interface Listener{void play();void previous();void next();void chooseSurah();void chooseReciter();void settings();}
- private Listener listener;private final Paint p=new Paint(3),t=new Paint(3);private Typeface amiri,plex;private int scene=0;private String city="إسطنبول",temp="--°",weather="الطقس المحلي",hijri="التاريخ الهجري",surah="سورة الملك",reciter="عبد الباسط عبد الصمد",status="";
+ private Listener listener;private final Paint p=new Paint(3),t=new Paint(3);private Typeface amiri,plex;private int scene=0;private float parallax=0;private String city="إسطنبول",temp="--°",weather="الطقس المحلي",hijri="التاريخ الهجري",surah="سورة الملك",reciter="عبد الباسط عبد الصمد",status="";
  private String[] prayer={"01:06 PM","03:24 PM","05:42 PM","07:02 PM","05:51 AM"},verse={"تَبَارَكَ","الَّذِي","بِيَدِهِ","الْمُلْكُ"};private int active=-1;private boolean playing=false;
  public MishkatView(Context c){super(c);setLayerType(View.LAYER_TYPE_SOFTWARE,null);setFocusable(true);try{amiri=Typeface.createFromAsset(c.getAssets(),"fonts/Amiri-Regular.ttf");plex=Typeface.createFromAsset(c.getAssets(),"fonts/IBMPlexSansArabic-Regular.ttf");}catch(Exception ignored){amiri=Typeface.create("serif",0);plex=Typeface.create("sans-serif",0);}}
- void setListener(Listener l){listener=l;}void setCity(String s){city=s;invalidate();}void setHijriDate(String s){hijri=s;invalidate();}void setWeather(String a,String b){temp=a;weather=b;invalidate();}
+ void setListener(Listener l){listener=l;}void setParallax(float x){parallax=x;invalidate();}void setCity(String s){city=s;invalidate();}void setHijriDate(String s){hijri=s;invalidate();}void setWeather(String a,String b){temp=a;weather=b;invalidate();}
  void setReciterName(String s){reciter=s;invalidate();}void setStatus(String s){status=s;invalidate();}
  void setPrayerTimes(String[] a){if(a!=null&&a.length>=5)for(int i=0;i<5;i++)prayer[i]=fmt(a[i]);invalidate();}
  private String fmt(String s){try{String[] a=s.split(":");int h=Integer.parseInt(a[0]),m=Integer.parseInt(a[1]);return String.format(Locale.US,"%d:%02d %s",h%12==0?12:h%12,m,h>=12?"PM":"AM");}catch(Exception e){return s;}}
@@ -16,7 +16,7 @@ public final class MishkatView extends View {
   p.setShader(new LinearGradient(0,0,0,900,sky,glow,Shader.TileMode.CLAMP));c.drawRect(0,0,1600,900,p);p.setShader(null);
   p.setShader(new RadialGradient(1260,scene==1?170:390,380,new int[]{0x99FFE8B4,0x33F3A45C,0x00F3A45C},null,Shader.TileMode.CLAMP));c.drawCircle(1260,390,380,p);p.setShader(null);
   p.setColor(scene==1?0xFFE4E9F4:0xFFFFD18A);c.drawCircle(1260,scene==1?180:390,scene==1?48:54,p);
-  p.setColor(0x55FFFFFF);for(int i=0;i<6;i++){float x=70+i*260,y=300+(i%3)*35;c.drawOval(x,y,x+210,y+24,p);c.drawOval(x+40,y-18,x+170,y+24,p);}
+  p.setColor(scene==2?0x4488D5B0:0x55FFFFFF);for(int i=0;i<6;i++){float x=70+i*260,y=300+(i%3)*35;c.drawOval(x,y,x+210,y+24,p);c.drawOval(x+40,y-18,x+170,y+24,p);}\n  if(scene==1){p.setColor(0xCCFFFFFF);for(int i=0;i<44;i++){float x=(i*137)%1580+8,y=(i*71)%280+24;c.drawCircle(x,y,(i%4==0)?2.4f:1.2f,p);}}
   Path far=new Path();far.moveTo(0,550);far.lineTo(180,390);far.lineTo(330,455);far.lineTo(520,310);far.lineTo(720,440);far.lineTo(930,290);far.lineTo(1130,420);far.lineTo(1320,320);far.lineTo(1600,485);far.lineTo(1600,900);far.lineTo(0,900);far.close();
   p.setShader(new LinearGradient(0,300,0,760,0xFF53617A,0xFF1A2A40,Shader.TileMode.CLAMP));c.drawPath(far,p);p.setShader(null);
   p.setShader(new LinearGradient(0,590,0,900,0xCC344458,0xFF101F30,Shader.TileMode.CLAMP));c.drawRect(0,590,1600,900,p);p.setShader(null);
