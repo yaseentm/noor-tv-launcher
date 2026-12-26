@@ -23,13 +23,15 @@ jobs:
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           yes | sdkmanager --licenses || true
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Download open-source fonts
+      - name: Download open-source fonts and photographic wallpaper
         run: |
-          mkdir -p app/src/main/assets/fonts
+          mkdir -p app/src/main/assets/fonts app/src/main/assets/wallpapers
           curl -fL "https://raw.githubusercontent.com/google/fonts/main/ofl/tajawal/Tajawal-Light.ttf" -o app/src/main/assets/fonts/Tajawal-Light.ttf
           curl -fL "https://raw.githubusercontent.com/google/fonts/main/ofl/tajawal/Tajawal-Regular.ttf" -o app/src/main/assets/fonts/Tajawal-Regular.ttf
           curl -fL "https://raw.githubusercontent.com/google/fonts/main/ofl/tajawal/Tajawal-Bold.ttf" -o app/src/main/assets/fonts/Tajawal-Bold.ttf
           curl -fL "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf" -o app/src/main/assets/fonts/Montserrat-Bold.ttf
+          curl -fL "https://images.unsplash.com/photo-1465056836041-7f43ac27dcb5?auto=format&fit=crop&fm=jpg&q=85&w=2560" -o app/src/main/assets/wallpapers/sakoon-sunset.jpg
+          test -s app/src/main/assets/wallpapers/sakoon-sunset.jpg
       - name: Build SAKOON
         run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
