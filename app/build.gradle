@@ -1,0 +1,6 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'tv.mishkat.app'
+ compileSdk 35
+ defaultConfig { applicationId 'tv.mishkat.app'; minSdk 23; targetSdk 28; versionCode 1; versionName '1.0.0' }
+}
