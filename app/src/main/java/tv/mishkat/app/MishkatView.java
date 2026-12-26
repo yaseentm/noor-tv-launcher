@@ -26,7 +26,8 @@ public final class MishkatView extends View {
   private void clock(Canvas c){
   String time=new SimpleDateFormat("HH:mm",Locale.getDefault()).format(new Date());
   c.save();c.translate(parallax*.55f,parallaxY*.25f);
-  float phase=(float)((SystemClock.uptimeMillis()-animStart)/1000.0);float breathe=1f+0.006f*(float)Math.sin(phase*0.75f);c.translate(820,285);c.scale(breathe,breathe);c.translate(-820,-285);\n  t.setTypeface(clockTypeface);t.setTextScaleX(.94f);t.setTextSize(310);t.setTextAlign(Paint.Align.CENTER);t.setStyle(Paint.Style.FILL);
+  float phase=(float)((SystemClock.uptimeMillis()-animStart)/1000.0);float breathe=1f+0.006f*(float)Math.sin(phase*0.75f);c.translate(820,285);c.scale(breathe,breathe);c.translate(-820,-285);
+  t.setTypeface(clockTypeface);t.setTextScaleX(.94f);t.setTextSize(310);t.setTextAlign(Paint.Align.CENTER);t.setStyle(Paint.Style.FILL);
   t.setShader(new LinearGradient(0,75,0,390,0xF5FFFFFF,0xBDE9D8F4,Shader.TileMode.CLAMP));t.setShadowLayer(30+5*(float)Math.sin(phase*0.8f),0,6,0x99FFFFFF);
   c.drawText(time,820,340,t);t.clearShadowLayer();t.setShader(null);
   t.setStyle(Paint.Style.STROKE);t.setStrokeWidth(1.4f);t.setColor(0xCCFFFFFF);c.drawText(time,820,340,t);t.setStyle(Paint.Style.FILL);
