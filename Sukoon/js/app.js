@@ -1357,7 +1357,7 @@
     $('skSurahTitle').innerHTML = 'سورة ' + esc(q[1]);
     $('skSurahText').innerHTML = n === 67 ? 'تبارك الذي بيده الملك' : esc(q[2]);
     $('skReciter').innerHTML = esc(reciter().ar);
-    $('skPlay').innerHTML = isPlaying() ? PAUSE_IC : PLAY_IC;
+    $('skPlay').innerHTML = (isPlaying() ? PAUSE_IC : PLAY_IC).replace('#10221f', 'currentColor');
     $('skProgress').style.width = player && player.duration ? (100 * player.currentTime / player.duration).toFixed(2) + '%' : '0%';
   }
   function audioChanged() { applyBody(); renderActions(); paintAudio(true); updateSukoonPlayer(); if (mode === 'quran') paintQuran(); }
