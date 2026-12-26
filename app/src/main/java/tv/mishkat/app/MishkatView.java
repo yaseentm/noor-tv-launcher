@@ -43,10 +43,10 @@ public final class MishkatView extends View {
   c.drawRoundRect(new RectF(428,70,1212,418),42,42,p);p.setStyle(Paint.Style.FILL);
   // A slow diagonal highlight glides across the glass without distracting from the digits.
   float shineX=420+((phase*92f)%1120f)-420;
-  p.save();
+  c.save();
   Path glassClip=new Path();glassClip.addRoundRect(clockGlass,48,48,Path.Direction.CW);c.clipPath(glassClip);
   p.setShader(new LinearGradient(shineX-180,90,shineX+180,390,new int[]{0x00FFFFFF,0x16FFFFFF,0x00FFFFFF},null,Shader.TileMode.CLAMP));
-  c.drawRect(420,62,1220,426,p);p.setShader(null);p.restore();
+  c.drawRect(420,62,1220,426,p);p.setShader(null);c.restore();
   t.setTypeface(clockTypeface);t.setTextScaleX(.94f);t.setTextSize(310);t.setTextAlign(Paint.Align.CENTER);t.setStyle(Paint.Style.FILL);
   t.setShader(new LinearGradient(0,75,0,390,0xF5FFFFFF,0xBDE9D8F4,Shader.TileMode.CLAMP));t.setShadowLayer(30+5*(float)Math.sin(phase*0.8f),0,6,0x99FFFFFF);
   c.drawText(time,820,340,t);t.clearShadowLayer();t.setShader(null);
