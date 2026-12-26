@@ -1,8 +1,8 @@
 package tv.mishkat.app;
-import android.content.Context;import android.graphics.*;import android.view.*;import java.io.InputStream;import java.text.SimpleDateFormat;import java.util.*;
+import android.content.Context;import android.graphics.*;import android.view.*;import android.os.SystemClock;import java.io.InputStream;import java.text.SimpleDateFormat;import java.util.*;
 public final class MishkatView extends View {
  interface Listener{void play();void previous();void next();void chooseSurah();void chooseReciter();void settings();}
- private Listener listener;private final Paint p=new Paint(3),t=new Paint(3);private Bitmap wallpaper;private Typeface amiri,amiriBold,plex,clockTypeface,noorLight,noorRegular,noorBold;private int scene=0;private float parallax=0,parallaxY=0;private int focus=0;private long sceneChangedAt=System.currentTimeMillis();private String city="إسطنبول",temp="--°",weather="الطقس المحلي",hijri="التاريخ الهجري",surah="سورة الملك",reciter="عبد الباسط عبد الصمد",status="";
+ private Listener listener;private final Paint p=new Paint(3),t=new Paint(3);private Bitmap wallpaper;private Typeface amiri,amiriBold,plex,clockTypeface,noorLight,noorRegular,noorBold;private int scene=0;private float parallax=0,parallaxY=0;private int focus=0;private long sceneChangedAt=System.currentTimeMillis();private long animStart=SystemClock.uptimeMillis();private String city="إسطنبول",temp="--°",weather="الطقس المحلي",hijri="التاريخ الهجري",surah="سورة الملك",reciter="عبد الباسط عبد الصمد",status="";
  private String[] prayer={"05:51 AM","01:06 PM","03:24 PM","05:42 PM","07:02 PM"},verse={"تَبَارَكَ","الَّذِي","بِيَدِهِ","الْمُلْكُ"};private int active=-1;private boolean playing=false;
  public MishkatView(Context c){super(c);setLayerType(View.LAYER_TYPE_SOFTWARE,null);setFocusable(true);try{amiri=Typeface.createFromAsset(c.getAssets(),"fonts/Amiri-Regular.ttf");amiriBold=Typeface.create(amiri,Typeface.BOLD);plex=Typeface.createFromAsset(c.getAssets(),"fonts/IBMPlexSansArabic-Regular.ttf");noorLight=Typeface.createFromAsset(c.getAssets(),"fonts/Tajawal-Light.ttf");noorRegular=Typeface.createFromAsset(c.getAssets(),"fonts/Tajawal-Regular.ttf");noorBold=Typeface.createFromAsset(c.getAssets(),"fonts/Tajawal-Bold.ttf");clockTypeface=Typeface.createFromAsset(c.getAssets(),"fonts/Montserrat-Bold.ttf");}catch(Exception ignored){amiri=Typeface.create("serif",Typeface.NORMAL);amiriBold=Typeface.create(amiri,Typeface.BOLD);plex=Typeface.create("sans-serif",Typeface.NORMAL);noorLight=Typeface.create("sans-serif-light",Typeface.NORMAL);noorRegular=Typeface.create("sans-serif",Typeface.NORMAL);noorBold=Typeface.create("sans-serif",Typeface.BOLD);clockTypeface=Typeface.create("sans-serif",Typeface.BOLD);}try(InputStream in=c.getAssets().open("wallpapers/sakoon-sunset.jpg")){wallpaper=BitmapFactory.decodeStream(in);}catch(Exception ignored){}}
  void setListener(Listener l){listener=l;}void cycleScene(){scene=(scene+1)%3;sceneChangedAt=System.currentTimeMillis();invalidate();}void setParallax(float x){parallax=x;invalidate();}void setParallax(float x,float y){parallax=x;parallaxY=y;invalidate();}void setCity(String s){city=s;invalidate();}void setHijriDate(String s){hijri=s;invalidate();}void setWeather(String a,String b){temp=a;weather=b;invalidate();}
@@ -10,7 +10,7 @@ public final class MishkatView extends View {
  void setPrayerTimes(String[] a){if(a!=null&&a.length>=5){int[] order={4,0,1,2,3};for(int i=0;i<5;i++)prayer[i]=fmt(a[order[i]]);}invalidate();}
  private String fmt(String s){try{String[] a=s.split(":");int h=Integer.parseInt(a[0]),m=Integer.parseInt(a[1]);return String.format(Locale.US,"%d:%02d %s",h%12==0?12:h%12,m,h>=12?"PM":"AM");}catch(Exception e){return s;}}
  void setRecitation(String s,String q,String v,String[] w,int a,boolean pl){surah=s;reciter=q;status=v;verse=w==null||w.length==0?new String[]{"بانتظار التلاوة"}:w;active=a;playing=pl;invalidate();}
- @Override protected void onDraw(Canvas c){super.onDraw(c);c.save();float scale=Math.min(getWidth()/1600f,getHeight()/900f);c.translate((getWidth()-1600f*scale)/2f,(getHeight()-900f*scale)/2f);c.scale(scale,scale);if(System.currentTimeMillis()-sceneChangedAt>300000L){scene=(scene+1)%3;sceneChangedAt=System.currentTimeMillis();}scene(c);clock(c);top(c);player(c);dua(c);prayers(c);bottom(c);drawFocus(c);c.restore();postInvalidateDelayed(500);}
+ @Override protected void onDraw(Canvas c){super.onDraw(c);c.save();float scale=Math.min(getWidth()/1600f,getHeight()/900f);c.translate((getWidth()-1600f*scale)/2f,(getHeight()-900f*scale)/2f);c.scale(scale,scale);if(System.currentTimeMillis()-sceneChangedAt>300000L){scene=(scene+1)%3;sceneChangedAt=System.currentTimeMillis();}scene(c);clock(c);top(c);player(c);dua(c);prayers(c);bottom(c);drawFocus(c);c.restore();postInvalidateDelayed(32);}
  // Photo-first scene: the wallpaper is decoded from assets and scaled with center-crop for TV aspect ratios.
  private void scene(Canvas c){
   if(wallpaper!=null&&!wallpaper.isRecycled()){
@@ -26,10 +26,10 @@ public final class MishkatView extends View {
   private void clock(Canvas c){
   String time=new SimpleDateFormat("HH:mm",Locale.getDefault()).format(new Date());
   c.save();c.translate(parallax*.55f,parallaxY*.25f);
-  t.setTypeface(Typeface.create("sans-serif-light",Typeface.NORMAL));t.setTextScaleX(.96f);t.setTextSize(310);t.setTextAlign(Paint.Align.CENTER);t.setStyle(Paint.Style.FILL);
-  t.setShader(new LinearGradient(0,75,0,390,0xDFFFFFFF,0x66E9D8F4,Shader.TileMode.CLAMP));t.setShadowLayer(24,0,5,0x66FFFFFF);
+  float phase=(float)((SystemClock.uptimeMillis()-animStart)/1000.0);float breathe=1f+0.006f*(float)Math.sin(phase*0.75f);c.translate(820,285);c.scale(breathe,breathe);c.translate(-820,-285);\n  t.setTypeface(clockTypeface);t.setTextScaleX(.94f);t.setTextSize(310);t.setTextAlign(Paint.Align.CENTER);t.setStyle(Paint.Style.FILL);
+  t.setShader(new LinearGradient(0,75,0,390,0xF5FFFFFF,0xBDE9D8F4,Shader.TileMode.CLAMP));t.setShadowLayer(30+5*(float)Math.sin(phase*0.8f),0,6,0x99FFFFFF);
   c.drawText(time,820,340,t);t.clearShadowLayer();t.setShader(null);
-  t.setStyle(Paint.Style.STROKE);t.setStrokeWidth(2.4f);t.setColor(0xCCFFFFFF);c.drawText(time,820,340,t);t.setStyle(Paint.Style.FILL);
+  t.setStyle(Paint.Style.STROKE);t.setStrokeWidth(1.4f);t.setColor(0xCCFFFFFF);c.drawText(time,820,340,t);t.setStyle(Paint.Style.FILL);
   // subtle glass shine inside the numerals
   t.setTextSize(292);t.setColor(0x22FFFFFF);c.drawText(time,820,336,t);
   c.restore();
@@ -96,8 +96,8 @@ public final class MishkatView extends View {
  private void drawPrayerCard(Canvas c,int index,String[] names,float x,float y,float w,float h,boolean highlighted,String subtitle){
   float r=highlighted?34:30;
   p.setShader(new LinearGradient(x,y,x+w,y+h,highlighted?new int[]{0xB84D4A43,0x995A5147,0x88505A68}:new int[]{0x66333E52,0x55303B4E,0x44303A4B},null,Shader.TileMode.CLAMP));
-  p.setStyle(Paint.Style.FILL);p.setShadowLayer(highlighted?30:16,0,8,highlighted?0x66E9B967:0x66020A18);c.drawRoundRect(x,y,x+w,y+h,r,r,p);p.clearShadowLayer();p.setShader(null);
-  p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(highlighted?2.8f:1.6f);p.setColor(highlighted?0xD9F0C477:0x779BAABD);c.drawRoundRect(x,y,x+w,y+h,r,r,p);p.setStyle(Paint.Style.FILL);
+  float pulse=highlighted?(float)(0.5+0.5*Math.sin(SystemClock.uptimeMillis()/850.0)):0f;p.setStyle(Paint.Style.FILL);p.setShadowLayer(highlighted?26+10*pulse:12,0,8,highlighted?0x66E9B967:0x44020A18);c.drawRoundRect(x,y,x+w,y+h,r,r,p);p.clearShadowLayer();p.setShader(null);
+  p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(highlighted?2.8f:1.6f);p.setColor(highlighted?(int)(0x99+(0x55*pulse))<<24|0x00F0C477:0x779BAABD);c.drawRoundRect(x,y,x+w,y+h,r,r,p);p.setStyle(Paint.Style.FILL);
   t.setTextAlign(Paint.Align.CENTER);t.setTypeface(noorBold);t.setTextSize(highlighted?31:24);t.setColor(highlighted?0xFFFFD98A:0xD8E8EDF5);c.drawText(names[index],x+w/2,y+(highlighted?43:37),t);
   t.setTypeface(clockTypeface);t.setTextSize(highlighted?30:22);t.setColor(highlighted?Color.WHITE:0xBBDDE3EB);c.drawText(prayer[index],x+w/2,y+(highlighted?83:69),t);
   if(highlighted){
