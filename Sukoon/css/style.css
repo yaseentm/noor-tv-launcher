@@ -685,3 +685,73 @@ body:not(.awake).vis-clock-press .bg.sc .gclock { opacity: 0; }
 .clock-scene .tiles { bottom:34px; }
 .clock-scene .gear { border:1px solid rgba(255,255,255,.28); background:rgba(18,25,41,.55); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); box-shadow:0 10px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.2); }
 .clock-scene .dhikr { bottom:35px; }
+
+
+/* ================================================================
+   SUKOON HOME — rebuilt to follow the supplied 16:9 reference.
+   This is a new composition, not the inherited Noor home layout.
+   ================================================================ */
+:root { --accent:#e9bd72; --hi:#ffe4ad; --argb:233,189,114; --panel:13,20,35; }
+body.clock-scene { background:#111b2b; }
+.clock-scene .scrim { background:linear-gradient(180deg,rgba(4,9,20,.06) 0%,rgba(4,9,20,0) 48%,rgba(4,9,20,.28) 100%); }
+.clock-scene .top { left:112px; right:112px; top:32px; height:116px; justify-content:flex-start; z-index:8; }
+.clock-scene .top .brand { display:none !important; }
+.clock-scene .top .w-weather { margin:0; order:0; display:flex; min-width:290px; height:92px; padding:8px 24px; box-sizing:border-box; border-radius:54px; text-align:right; background:rgba(18,27,45,.48); border:1px solid rgba(255,255,255,.34); box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.28); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
+.clock-scene .top .w-icon { width:58px; height:58px; margin:0 0 0 16px; }
+.clock-scene .top .w-temp { font-size:42px; color:#fff; }
+.clock-scene .top .w-desc { font-size:18px; color:rgba(255,255,255,.82); }
+.clock-scene .w-clock { left:auto !important; right:112px !important; top:28px !important; width:500px !important; text-align:right !important; z-index:8; }
+.clock-scene .w-clock .dates { display:flex; flex-direction:column; align-items:flex-end; justify-content:flex-start; gap:4px; margin:0; font-size:25px; line-height:1.25; white-space:nowrap; }
+.clock-scene .w-clock .date-g { display:flex; flex-direction:row; align-items:center; justify-content:flex-end; color:#fff; }
+.clock-scene .w-clock .date-g .dot { display:none; }
+.clock-scene .w-clock .date-g #dayAr { border-left:2px solid #e9bd72; padding-left:30px; margin-left:30px; font-size:31px; color:#fff; }
+.clock-scene .w-clock .date-g #dateEn { font-size:25px; color:#fff; }
+.clock-scene .w-clock .date-h { margin:0; font-size:21px; color:rgba(255,255,255,.85); }
+.clock-scene .w-clock .date-h:before { display:none; }
+.clock-scene .w-clock .date-h .dot { display:none; }
+.clock-scene .w-clock .date-h #hijriEn { display:none; }
+.clock-scene .w-clock .date-h #hijriAr { font-size:21px; color:rgba(255,255,255,.82); }
+.clock-scene .pills { display:none !important; }
+.clock-scene .w-card,.clock-scene .w-strip,.clock-scene .w-next,.clock-scene .now-bar { display:none !important; }
+.clock-scene .sukoon-player { position:absolute; z-index:7; left:270px; top:475px; width:1380px; height:180px; box-sizing:border-box; display:grid; grid-template-columns:205px 1fr 260px; align-items:center; direction:ltr; padding:14px 26px; border-radius:44px; border:2px solid rgba(255,255,255,.36); background:linear-gradient(110deg,rgba(14,23,40,.82),rgba(30,37,57,.62)); box-shadow:0 20px 52px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.35),0 0 24px rgba(231,190,126,.12); -webkit-backdrop-filter:blur(26px) saturate(1.3); backdrop-filter:blur(26px) saturate(1.3); }
+.sk-book { height:118px; display:flex; align-items:center; justify-content:center; color:#f1f1f4; border-right:2px solid rgba(255,255,255,.28); }
+.sk-book svg { width:92px; height:92px; }
+.sk-info { min-width:0; padding:0 34px; text-align:center; color:#fff; }
+.sk-title { font-family:'NoorNaskh','Noto Naskh Arabic',serif; color:#f1c56f; font-size:39px; font-weight:700; line-height:1.2; }
+.sk-sub { margin-top:5px; font-family:'NoorNaskh','Noto Naskh Arabic',serif; font-size:29px; line-height:1.3; color:#fff; }
+.sk-reciter { margin-top:3px; font-size:17px; color:rgba(255,255,255,.68); }
+.sk-controls { height:100%; display:flex; align-items:center; justify-content:center; gap:16px; border-left:2px solid rgba(255,255,255,.28); }
+.sk-controls button { display:flex; align-items:center; justify-content:center; width:58px; height:70px; border:0; background:transparent; color:#f4f4f7; padding:0; }
+.sk-controls button svg { width:36px; height:36px; }
+.sk-controls .sk-play { width:82px; height:82px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.13); box-shadow:inset 0 1px 0 rgba(255,255,255,.2); }
+.sk-controls .sk-play svg { width:42px; height:42px; }
+.sk-progress { position:absolute; left:0; bottom:0; height:3px; width:0; background:#e9bd72; border-radius:0 3px 3px 40px; box-shadow:0 0 12px rgba(233,189,114,.6); }
+.clock-scene .sukoon-dua-rule { display:none; }
+.clock-scene .dhikr { left:0; right:0; bottom:355px; height:52px; display:flex; align-items:center; justify-content:center; font-size:30px; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.55); }
+.clock-scene .dhikr:before,.clock-scene .dhikr:after { content:""; display:block; width:185px; height:2px; margin:0 28px; background:linear-gradient(90deg,transparent,#e9bd72); }
+.clock-scene .dhikr:after { background:linear-gradient(90deg,#e9bd72,transparent); }
+.clock-scene .dhikr .orn { display:none; }
+.clock-scene .sukoon-prayers { position:absolute; z-index:7; left:345px; right:345px; bottom:170px; height:155px; display:flex; flex-direction:row; gap:28px; direction:rtl; }
+.sk-prayer { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:20px; padding:12px 18px; box-sizing:border-box; border-radius:42px; border:1px solid rgba(255,255,255,.32); background:linear-gradient(145deg,rgba(18,27,45,.78),rgba(38,41,58,.56)); box-shadow:0 14px 34px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.25); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); color:#fff; }
+.sk-prayer.is-next { flex:1.42; border:2px solid rgba(242,195,117,.9); background:linear-gradient(145deg,rgba(177,124,58,.42),rgba(27,30,45,.76)); box-shadow:0 0 32px rgba(232,183,106,.26),inset 0 1px 0 rgba(255,241,211,.34); }
+.sk-prayer-icon { width:86px; height:86px; flex:none; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.86); }
+.sk-prayer.is-next .sk-prayer-icon { color:#f0bd61; }
+.sk-prayer-icon svg { width:80px; height:80px; fill:currentColor; }
+.sk-prayer-copy { display:flex; flex-direction:column; min-width:0; text-align:right; }
+.sk-prayer-name { font-family:'NoorNaskh','Noto Naskh Arabic',serif; font-size:30px; line-height:1.25; color:#fff; }
+.sk-prayer-time { font-size:29px; white-space:nowrap; color:#fff; }
+.sk-prayer.is-next .sk-prayer-name,.sk-prayer.is-next .sk-prayer-time { color:#ffe1a0; }
+.sk-prayer-count { font-size:14px; color:rgba(255,255,255,.8); white-space:nowrap; }
+.clock-scene .tiles { left:0; right:0; bottom:28px; top:auto; height:112px; display:flex; justify-content:center; align-items:center; gap:34px; z-index:8; }
+.clock-scene .tiles .gear { width:94px; height:94px; padding:0; margin:0; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(22,30,48,.62); border:1px solid rgba(255,255,255,.32); box-shadow:0 10px 30px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.25); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); color:#fff; }
+.clock-scene .tiles .gear svg { width:48px; height:48px; margin:0; color:#fff; }
+.clock-scene .tiles .gear .t-ar,.clock-scene .tiles .gear .t-en { display:none; }
+.clock-scene .tiles .gear.focus { transform:scale(1.05); background:rgba(233,189,114,.28); border-color:#f1c879; }
+.clock-scene .tiles .gear.focus svg { color:#ffe2a6; }
+.clock-scene .top .w-weather,.clock-scene .sukoon-player,.clock-scene .sk-prayer { transition:background .25s ease,box-shadow .25s ease; }
+@media (max-width:1280px) {
+ .clock-scene .sukoon-player { left:7%; width:86%; grid-template-columns:130px 1fr 220px; }
+ .clock-scene .sukoon-prayers { left:8%; right:8%; gap:14px; }
+ .sk-prayer-icon { width:62px;height:62px; }
+ .sk-prayer-icon svg { width:60px;height:60px; }
+}
