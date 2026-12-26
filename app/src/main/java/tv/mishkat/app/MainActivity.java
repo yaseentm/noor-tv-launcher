@@ -20,7 +20,7 @@ public class MainActivity extends Activity implements QuranPlayer.Listener, Sens
  @Override public void onError(String m){runOnUiThread(()->home.setStatus(m));}
  @Override protected void onResume(){super.onResume();if(sensors!=null&&accelerometer!=null)sensors.registerListener(this,accelerometer,SensorManager.SENSOR_DELAY_GAME);}
  @Override protected void onPause(){if(sensors!=null)sensors.unregisterListener(this);super.onPause();}
- @Override public void onSensorChanged(SensorEvent e){if(home!=null&&e.sensor.getType()==Sensor.TYPE_ACCELEROMETER)home.setParallax(Math.max(-16,Math.min(16,e.values[0]*2.1f)));}
+ @Override public void onSensorChanged(SensorEvent e){if(home!=null&&e.sensor.getType()==Sensor.TYPE_ACCELEROMETER)home.setParallax(Math.max(-22,Math.min(22,e.values[0]*2.8f)),Math.max(-10,Math.min(10,e.values[1]*1.4f)));}
  @Override public void onAccuracyChanged(Sensor s,int a){}
  @Override protected void onDestroy(){if(player!=null)player.release();io.shutdownNow();super.onDestroy();}
 }
