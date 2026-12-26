@@ -25,10 +25,13 @@ public final class MishkatView extends View {
  }
  private void clock(Canvas c){String time=new SimpleDateFormat("HH:mm",Locale.getDefault()).format(new Date());t.setTypeface(Typeface.create("sans-serif-thin",0));t.setTextSize(252);t.setTextAlign(Paint.Align.CENTER);t.setColor(0x66FFFFFF);t.setStyle(Paint.Style.FILL);t.setShadowLayer(18,0,4,0x55FFFFFF);c.drawText(time,800,330,t);t.clearShadowLayer();t.setStyle(Paint.Style.STROKE);t.setStrokeWidth(2);t.setColor(0x99FFFFFF);c.drawText(time,800,330,t);t.setStyle(Paint.Style.FILL);}
  private void foreground(Canvas c){
+  c.save();c.translate(parallax,0);
   Path m=new Path();m.moveTo(0,535);m.lineTo(140,470);m.lineTo(260,415);m.lineTo(390,390);m.lineTo(520,300);m.lineTo(650,250);m.lineTo(760,285);m.lineTo(890,355);m.lineTo(1040,390);m.lineTo(1190,365);m.lineTo(1320,420);m.lineTo(1460,485);m.lineTo(1600,520);m.lineTo(1600,900);m.lineTo(0,900);m.close();
   p.setShader(new LinearGradient(0,250,0,900,0xFF101A2A,0xFF07121F,Shader.TileMode.CLAMP));c.drawPath(m,p);p.setShader(null);
   p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(5);p.setColor(0x77D7E4F1);Path snow=new Path();snow.moveTo(390,390);snow.lineTo(520,300);snow.lineTo(650,250);snow.lineTo(760,285);snow.lineTo(890,355);snow.lineTo(1040,390);snow.lineTo(1190,365);c.drawPath(snow,p);p.setStyle(Paint.Style.FILL);
   p.setColor(0xFF111A25);c.drawRoundRect(86,454,166,566,12,12,p);p.setColor(0xFFFFC56D);c.drawRoundRect(99,470,153,548,5,5,p);p.setShader(new RadialGradient(126,510,60,0x99FFD38A,0x00FFD38A,Shader.TileMode.CLAMP));c.drawCircle(126,510,60,p);p.setShader(null);
+  if(scene==2){p.setColor(0xFF091C1D);for(int i=0;i<7;i++){float x=1180+i*62;Path tree=new Path();tree.moveTo(x,610);tree.lineTo(x+25,505-(i%3)*18);tree.lineTo(x+50,610);tree.close();c.drawPath(tree,p);c.drawRect(x+22,600,x+28,680,p);}}
+  c.restore();
  }
  private void top(Canvas c){
   glass(c,95,28,375,140,52);t.setTypeface(plex);t.setTextAlign(Paint.Align.LEFT);t.setTextSize(45);t.setColor(Color.WHITE);c.drawText("☀  "+temp,132,88,t);t.setTypeface(Typeface.create("sans-serif",0));t.setTextSize(18);c.drawText(city+" · "+weather,134,119,t);
