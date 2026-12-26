@@ -5,7 +5,6 @@ on:
     branches: [sukoon-final]
     paths:
       - 'Sukoon/**'
-      - '.github/workflows/build-sukoon.yml'
 permissions:
   contents: read
 jobs:
