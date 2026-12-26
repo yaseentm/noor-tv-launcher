@@ -18,3 +18,5 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
 
 
 Build pipeline: `.github/workflows/build-mishkat.yml`.
+
+CI SDK setup corrected.
