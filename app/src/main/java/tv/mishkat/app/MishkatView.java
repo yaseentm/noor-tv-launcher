@@ -32,11 +32,11 @@ public final class MishkatView extends View {
  }
  private void top(Canvas c){
   glass(c,95,28,375,140,52);t.setTypeface(plex);t.setTextAlign(Paint.Align.LEFT);t.setTextSize(45);t.setColor(Color.WHITE);c.drawText("☀  "+temp,132,88,t);t.setTypeface(Typeface.create("sans-serif",0));t.setTextSize(18);c.drawText(city+" · "+weather,134,119,t);
-  t.setTextAlign(Paint.Align.RIGHT);t.setTextSize(25);t.setColor(Color.WHITE);c.drawText(new SimpleDateFormat("dd MMMM yyyy",Locale.ENGLISH).format(new Date()),1325,62,t);t.setTypeface(plex,Typeface.BOLD);t.setTextSize(31);c.drawText(new SimpleDateFormat("EEEE",new Locale("ar")).format(new Date()),1495,67,t);p.setColor(0xFFE9BD72);c.drawRect(1378,36,1381,101,p);t.setTypeface(plex);t.setTextSize(19);t.setColor(0xFFE9E9EF);c.drawText("التاريخ الهجري",1325,99,t);
+  t.setTextAlign(Paint.Align.RIGHT);t.setTextSize(25);t.setColor(Color.WHITE);c.drawText(new SimpleDateFormat("dd MMMM yyyy",Locale.ENGLISH).format(new Date()),1325,62,t);t.setTypeface(Typeface.create(plex,Typeface.BOLD));t.setTextSize(31);c.drawText(new SimpleDateFormat("EEEE",new Locale("ar")).format(new Date()),1495,67,t);p.setColor(0xFFE9BD72);c.drawRect(1378,36,1381,101,p);t.setTypeface(plex);t.setTextSize(19);t.setColor(0xFFE9E9EF);c.drawText("التاريخ الهجري",1325,99,t);
  }
  private void player(Canvas c){
   glass(c,225,397,1390,550,42);p.setColor(0x77FFFFFF);c.drawRect(397,423,399,525,p);c.drawRect(1147,423,1149,525,p);
-  t.setTextAlign(Paint.Align.CENTER);t.setTypeface(amiri,Typeface.BOLD);t.setTextSize(38);t.setColor(0xFFF4C66F);c.drawText(surah,770,445,t);
+  t.setTextAlign(Paint.Align.CENTER);t.setTypeface(Typeface.create(amiri,Typeface.BOLD));t.setTextSize(38);t.setColor(0xFFF4C66F);c.drawText(surah,770,445,t);
   t.setTypeface(amiri);float size=29;t.setTextSize(size);float total=0;for(String w:verse)total+=t.measureText(w+"  ");if(total>680){size*=680/total;t.setTextSize(size);}float x=770+Math.min(total,680)/2;
   for(int i=0;i<verse.length;i++){String w=verse[i];float ww=t.measureText(w+"  ");x-=ww;if(i==active){p.setColor(0x66E9BD72);c.drawRoundRect(x-4,463,x+ww,505,10,10,p);t.setColor(0xFFFFD987);}else t.setColor(Color.WHITE);c.drawText(w,x,493,t);}
   t.setTextSize(17);t.setColor(0xFFCED3DC);t.setTypeface(plex);c.drawText(reciter,770,530,t);
