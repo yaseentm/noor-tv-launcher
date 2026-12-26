@@ -176,7 +176,7 @@
   /* ---------------- settings ---------------- */
   var DEFAULTS = { loc: null, method: 'auto', hour12: true, hijriAdjust: 0, asrFactor: 1, alerts: true, preAlert: 0, adj: null, pinned: [],
     bgMode: 'all', bgSel: ['scene-golden'], bgDur: 0, bgMotion: true, lang: 'ar', tiles: 'auto', greet: false, reciter: 'basit',
-    preset: 'scene', w: null, night: 'off', shift: true, glass: 'frosted', glassAmt: 3, idleMin: 0, idleAct: 'dim', setup: false, keepAwake: true, frontAtPrayer: false,
+    preset: 'scene', w: null, night: 'off', shift: true, glass: 'frosted', glassAmt: 3, idleMin: 0, idleAct: 'dim', setup: true, keepAwake: true, frontAtPrayer: false,
     afterSurah: 'next', q: null, qFav: [] };
   var PRESETS = {
     classic:  { clockVis: 'always', clockStyle: 'large',  prVis: 'always', prStyle: 'arch',  cardVis: 'always', cardStyle: 'glass',   weatherVis: 'always', dhikrVis: 'always' },
