@@ -642,3 +642,25 @@ body:not(.awake).vis-clock-press .bg.sc .gclock { opacity: 0; }
 .lang-ar #quranOverlay .ov-count { -webkit-flex-direction: row-reverse; flex-direction: row-reverse; }
 /* Noor as the Android screensaver: the home with nothing to press */
 .dream .tiles, .dream .occ-actions, .dream .now-bar, .dream .overlay { display: none !important; }
+
+
+/* SUKOON identity layer — premium glass treatment, preserving the existing TV layout. */
+:root { --accent: #e7bd72; --hi: #ffe0a0; --argb: 231,189,114; --panel: 12,20,34; }
+.brand-ar { color: #f2cc82; letter-spacing: .02em; text-shadow: 0 2px 16px rgba(0,0,0,.35); }
+.brand-en { color: rgba(235,241,250,.78); letter-spacing: .42em; font-weight: 600; }
+.crescent { filter: drop-shadow(0 0 12px rgba(231,189,114,.38)); }
+.occ-card, .ayah-card, .w-strip, .w-next, .gear {
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: 0 18px 48px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.occ-card, .ayah-card { border-color: rgba(238,210,160,.48); }
+.w-strip { border-color: rgba(238,210,160,.38); }
+.w-strip .sc.is-next { background: linear-gradient(145deg, rgba(231,189,114,.34), rgba(255,255,255,.08)); box-shadow: inset 0 0 0 1px rgba(255,224,160,.68), 0 0 24px rgba(231,189,114,.15); }
+.gear { border-color: rgba(238,210,160,.45); }
+.gear.focus { box-shadow: 0 0 28px rgba(231,189,114,.32); }
+.clock-scene .w-card { bottom: 258px; left: 360px; width: 1200px; }
+.clock-scene .w-strip { bottom: 88px; height: 142px; }
+.clock-scene .top { top: 36px; }
+.clock-scene .w-weather { padding: 12px 22px; border-radius: 28px; background: rgba(10,18,31,.34); border: 1px solid rgba(255,255,255,.22); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.clock-scene .w-clock .dates { text-shadow: 0 2px 18px rgba(0,0,0,.65); }

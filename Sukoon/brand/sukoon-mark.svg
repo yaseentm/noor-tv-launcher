@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title>Sukoon — سكون</title><desc>Geometric golden arch and star mark for Sukoon.</desc>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c7"/><stop offset=".55" stop-color="#e6bd72"/><stop offset="1" stop-color="#a97836"/></linearGradient></defs>
+<rect width="256" height="256" rx="56" fill="#101b2b"/>
+<path d="M128 25 156 82 215 105 156 128 128 185 100 128 41 105 100 82Z" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linejoin="round"/>
+<path d="M58 195Q128 125 198 195M82 220H174" fill="none" stroke="url(#gold)" stroke-width="11" stroke-linecap="round"/>
+<circle cx="128" cy="105" r="15" fill="url(#gold)"/>
+</svg>
