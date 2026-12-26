@@ -8,11 +8,32 @@ final class QuranPlayer {
  QuranPlayer(Context c,Listener l){listener=l;}int getSurah(){return surah;}boolean isPrepared(){return prepared&&media!=null;}void setReciter(String n){reciter=n;code=null;}
  void play(int n){surah=Math.max(1,Math.min(114,n));prepared=false;if(media!=null){try{media.stop();}catch(Exception ignored){}media.release();media=null;}words.clear();emit("جارٍ تجهيز التلاوة…",new String[0],-1,false);io.execute(this::load);}
  private void load(){try{
-  if(code==null){JSONObject s=Api.get(API+"/reciters?q="+URLEncoder.encode(reciter,"UTF-8"));JSONArray a=s.getJSONArray("data");if(a.length()==0)throw new Exception("لم يتم العثور على القارئ");String rc=a.getJSONObject(0).getString("code");JSONArray rs=Api.get(API+"/recitations?reciter="+URLEncoder.encode(rc,"UTF-8")).getJSONArray("data");if(rs.length()==0)throw new Exception("لا توجد تلاوة متاحة");code=rs.getJSONObject(0).getString("code");}
-  String base=API+"/recitations/"+code+"/surahs/"+surah;JSONObject d=Api.get(base).getJSONObject("data");String audio=d.getJSONObject("files").getJSONObject("original").getString("url");
-  JSONObject timing=Api.get(base+"/word-timings?include=text&all=true").getJSONObject("data");JSONArray seg=timing.optJSONArray("words");HashMap<String,String> map=new HashMap<>();
+  JSONObject audioData=null,timing=null;
+  if(code==null){
+   JSONObject search=Api.get(API+"/reciters?q="+URLEncoder.encode(reciter,"UTF-8"));
+   JSONArray found=search.getJSONArray("data");if(found.length()==0)throw new Exception("لم يتم العثور على القارئ");
+   String rc=found.getJSONObject(0).getString("code");
+   JSONArray recs=Api.get(API+"/recitations?reciter="+URLEncoder.encode(rc,"UTF-8")+"&all=true").getJSONArray("data");
+   for(int i=0;i<recs.length();i++){
+    String candidate=recs.getJSONObject(i).getString("code");
+    try{
+     String base=API+"/recitations/"+candidate+"/surahs/"+surah;
+     JSONObject ad=Api.get(base).getJSONObject("data");
+     JSONObject td=Api.get(base+"/word-timings?include=text&all=true").getJSONObject("data");
+     JSONArray segments=td.optJSONArray("words");
+     if(segments!=null&&segments.length()>0){code=candidate;audioData=ad;timing=td;break;}
+    }catch(Exception ignored){}
+   }
+   if(audioData==null||timing==null)throw new Exception("لا تتوفر تلاوة متزامنة بالكلمات لهذا القارئ أو لهذه السورة");
+  }else{
+   String base=API+"/recitations/"+code+"/surahs/"+surah;
+   audioData=Api.get(base).getJSONObject("data");
+   timing=Api.get(base+"/word-timings?include=text&all=true").getJSONObject("data");
+  }
+  String audio=audioData.getJSONObject("files").getJSONObject("original").getString("url");
+  JSONArray seg=timing.optJSONArray("words");HashMap<String,String> map=new HashMap<>();
   JSONObject tx=timing.optJSONObject("text");if(tx!=null){JSONArray ay=tx.optJSONArray("ayahs");if(ay!=null)for(int i=0;i<ay.length();i++){JSONArray row=ay.optJSONArray(i);if(row==null||row.length()<2)continue;int no=row.optInt(0);JSONArray ww=row.optJSONArray(1);if(ww!=null)for(int j=0;j<ww.length();j++){JSONArray pair=ww.optJSONArray(j);if(pair!=null&&pair.length()>1)map.put(no+":"+pair.optInt(0),pair.optString(1));}}}
-  if(seg==null||seg.length()==0)throw new Exception("هذه التلاوة لا توفر توقيت الكلمات؛ اختر قارئاً آخر");
+  if(seg==null||seg.length()==0)throw new Exception("لا توجد بيانات توقيت للكلمات في هذه التلاوة");
   synchronized(words){words.clear();for(int i=0;i<seg.length();i++){JSONArray a=seg.optJSONArray(i);if(a==null||a.length()<4)continue;int ay=a.optInt(0),pos=a.optInt(1);String key=ay+":"+pos;words.add(new Word(ay,pos,a.optInt(2),a.optInt(3),map.containsKey(key)?map.get(key):""));}}
   MediaPlayer mp=new MediaPlayer();mp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());mp.setDataSource(audio);mp.setOnPreparedListener(p->{media=p;prepared=true;p.start();startTicker();});mp.setOnErrorListener((p,w,e)->{listener.onError("تعذر تشغيل التلاوة");return true;});mp.prepareAsync();
  }catch(Exception e){String m=e.getMessage()==null?"تعذر تحميل التلاوة":e.getMessage();h.post(()->listener.onError(m));}}
