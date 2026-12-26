@@ -12,7 +12,7 @@
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
     <application
-        android:label="Noor"
+        android:label="Sukoon"
         android:icon="@mipmap/icon"
         android:banner="@drawable/banner"
         android:theme="@style/Noor"
