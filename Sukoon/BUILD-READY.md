@@ -1,1 +1,0 @@
-# Sukoon build\n\nThis is the standalone Sukoon TV application. Build it with `sh scripts/build-android.sh` from this directory. The generated APK is `dist/Sukoon-2.0.0.apk`.\n
