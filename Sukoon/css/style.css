@@ -755,3 +755,9 @@ body.clock-scene { background:#111b2b; }
  .sk-prayer-icon { width:62px;height:62px; }
  .sk-prayer-icon svg { width:60px;height:60px; }
 }
+
+/* Directional corrections: visual order in the reference is left-to-right. */
+.clock-scene .top { direction:ltr; }
+.clock-scene .sukoon-prayers { direction:ltr; }
+.clock-scene .sk-prayer { direction:rtl; }
+.clock-scene .tiles { direction:ltr; }
