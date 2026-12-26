@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var VERSION = '1.9.0';
+  var VERSION = '2.0.0';
   var C = window.NOOR_CONTENT;
   var CT = window.NOOR_CITIES || { countries: {}, cities: [] };
   var QS = (window.NOOR_QURAN && window.NOOR_QURAN.surahs) || [];
@@ -175,8 +175,8 @@
 
   /* ---------------- settings ---------------- */
   var DEFAULTS = { loc: null, method: 'auto', hour12: true, hijriAdjust: 0, asrFactor: 1, alerts: true, preAlert: 0, adj: null, pinned: [],
-    bgMode: 'time', bgSel: [], bgDur: 60, bgMotion: true, lang: 'ar', tiles: 'auto', greet: false, reciter: 'alafasy',
-    preset: 'classic', w: null, night: 'off', shift: true, glass: 'frosted', glassAmt: 3, idleMin: 0, idleAct: 'dim', setup: false, keepAwake: true, frontAtPrayer: false,
+    bgMode: 'time', bgSel: [], bgDur: 60, bgMotion: true, lang: 'ar', tiles: 'auto', greet: false, reciter: 'basit',
+    preset: 'scene', w: null, night: 'off', shift: true, glass: 'frosted', glassAmt: 3, idleMin: 0, idleAct: 'dim', setup: false, keepAwake: true, frontAtPrayer: false,
     afterSurah: 'next', q: null, qFav: [] };
   var PRESETS = {
     classic:  { clockVis: 'always', clockStyle: 'large',  prVis: 'always', prStyle: 'arch',  cardVis: 'always', cardStyle: 'glass',   weatherVis: 'always', dhikrVis: 'always' },
