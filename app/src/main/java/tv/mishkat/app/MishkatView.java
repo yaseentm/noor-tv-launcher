@@ -10,7 +10,7 @@ public final class MishkatView extends View {
  void setPrayerTimes(String[] a){if(a!=null&&a.length>=5)for(int i=0;i<5;i++)prayer[i]=fmt(a[i]);invalidate();}
  private String fmt(String s){try{String[] a=s.split(":");int h=Integer.parseInt(a[0]),m=Integer.parseInt(a[1]);return String.format(Locale.US,"%d:%02d %s",h%12==0?12:h%12,m,h>=12?"PM":"AM");}catch(Exception e){return s;}}
  void setRecitation(String s,String q,String v,String[] w,int a,boolean pl){surah=s;reciter=q;status=v;verse=w==null||w.length==0?new String[]{"بانتظار التلاوة"}:w;active=a;playing=pl;invalidate();}
- @Override protected void onDraw(Canvas c){super.onDraw(c);c.save();c.scale(getWidth()/1600f,getHeight()/900f);scene(c);clock(c);foreground(c);top(c);player(c);dua(c);prayers(c);bottom(c);c.restore();postInvalidateDelayed(500);}
+ @Override protected void onDraw(Canvas c){super.onDraw(c);c.save();c.scale(getWidth()/1600f,getHeight()/900f);scene(c);clock(c);foreground(c);top(c);player(c);dua(c);prayers(c);bottom(c);drawFocus(c);c.restore();postInvalidateDelayed(500);}
  private void scene(Canvas c){
   int skyTop=scene==0?0xFF202D4A:scene==1?0xFF07152F:0xFF23434A;
   int skyBottom=scene==0?0xFFEA9868:scene==1?0xFF293A68:0xFFD5A477;
@@ -90,6 +90,29 @@ public final class MishkatView extends View {
  private void prayers(Canvas c){String[] n={"الظهر","العصر","المغرب"};int[] x={288,610,1044},w={284,394,284},ix={0,1,2};for(int i=0;i<3;i++){glass(c,x[i],628,x[i]+w[i],754,40);if(i==1){p.setColor(0x66E9BD72);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(3);c.drawRoundRect(x[i],628,x[i]+w[i],754,40,40,p);p.setStyle(Paint.Style.FILL);}t.setTextAlign(Paint.Align.CENTER);t.setTypeface(Typeface.create(amiri,Typeface.BOLD));t.setTextSize(29);t.setColor(i==1?0xFFFFD37E:Color.WHITE);c.drawText(n[i],x[i]+w[i]/2,672,t);t.setTypeface(plex);t.setTextSize(28);c.drawText(prayer[ix[i]],x[i]+w[i]/2,715,t);t.setTextSize(43);c.drawText(i==2?"☾":"۞",x[i]+45,711,t);}}
  private void bottom(Canvas c){int[] x={682,800,918};for(int i=0;i<3;i++){glass(c,x[i]-39,783,x[i]+39,861,40);t.setTextAlign(Paint.Align.CENTER);t.setTextSize(42);t.setColor(Color.WHITE);t.setTypeface(Typeface.create("sans-serif",0));if(i==0)book(c,x[i],822,.62f);else if(i==1){p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(3);c.drawCircle(x[i],821,15,p);c.drawCircle(x[i],821,5,p);p.setStyle(Paint.Style.FILL);}else{c.drawCircle(x[i],811,9,p);p.setColor(Color.WHITE);c.drawOval(x[i]-15,821,x[i]+15,846,p);}}}
  private void glass(Canvas c,float l,float top,float r,float b,float rad){p.setShader(new LinearGradient(l,top,r,b,new int[]{0xA83C4A64,0x66505C77,0x44323D56},new float[]{0f,.48f,1f},Shader.TileMode.CLAMP));p.setStyle(Paint.Style.FILL);p.setShadowLayer(22,0,9,0x55000000);c.drawRoundRect(l,top,r,b,rad,rad,p);p.clearShadowLayer();p.setShader(null);p.setColor(0x77FFFFFF);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(1.8f);c.drawRoundRect(l,top,r,b,rad,rad,p);p.setColor(0x66FFFFFF);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(1);c.drawRoundRect(l+3,top+3,r-3,b-3,rad-3,rad-3,p);p.setStyle(Paint.Style.FILL);p.setColor(0x44FFFFFF);c.drawLine(l+rad,top+2,r-rad,top+2,p);}
+ private void drawFocus(Canvas c){
+  p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(3);p.setColor(0xFFFFD47A);
+  if(focus==0)c.drawRoundRect(1148,425,1392,530,28,28,p);
+  else if(focus==1)c.drawRoundRect(286,626,576,756,42,42,p);
+  else if(focus==2)c.drawRoundRect(608,626,1005,756,42,42,p);
+  else if(focus==3)c.drawRoundRect(1042,626,1332,756,42,42,p);
+  else if(focus==4)c.drawRoundRect(641,782,759,864,42,42,p);
+  else if(focus==5)c.drawRoundRect(760,782,879,864,42,42,p);
+  else c.drawRoundRect(880,782,999,864,42,42,p);
+  p.setStyle(Paint.Style.FILL);
+ }
+ @Override public boolean onKeyDown(int keyCode,KeyEvent event){
+  if(keyCode==KeyEvent.KEYCODE_DPAD_LEFT||keyCode==KeyEvent.KEYCODE_DPAD_RIGHT){
+   int d=keyCode==KeyEvent.KEYCODE_DPAD_RIGHT?1:-1;focus=(focus+d+7)%7;invalidate();return true;
+  }
+  if(keyCode==KeyEvent.KEYCODE_DPAD_UP){focus=focus<4?4:Math.max(0,focus-4);invalidate();return true;}
+  if(keyCode==KeyEvent.KEYCODE_DPAD_DOWN){focus=focus>=4?0:Math.min(6,focus+4);invalidate();return true;}
+  if(keyCode==KeyEvent.KEYCODE_DPAD_CENTER||keyCode==KeyEvent.KEYCODE_ENTER||keyCode==KeyEvent.KEYCODE_NUMPAD_ENTER){
+   if(listener!=null){if(focus==0)listener.play();else if(focus==1)listener.chooseSurah();else if(focus==2)listener.settings();else if(focus==3)listener.chooseReciter();else if(focus==4)listener.chooseSurah();else if(focus==5)listener.settings();else listener.chooseReciter();}
+   return true;
+  }
+  return super.onKeyDown(keyCode,event);
+ }
  @Override public boolean onTouchEvent(MotionEvent e){if(e.getAction()!=MotionEvent.ACTION_UP)return true;float x=e.getX()*1600/getWidth(),y=e.getY()*900/getHeight();if(y>780&&x>640&&x<760){if(listener!=null)listener.chooseSurah();}else if(y>780&&x>=760&&x<875){scene=(scene+1)%3;invalidate();}else if(y>780&&x>=875&&x<1000){if(listener!=null)listener.chooseReciter();}else if(y>395&&y<555&&x>1145){if(x<1230){if(listener!=null)listener.previous();}else if(x<1320){if(listener!=null)listener.play();}else if(listener!=null)listener.next();}else if(y<150&&x<400){scene=(scene+1)%3;invalidate();}else if(y>625&&y<760&&listener!=null)listener.settings();performClick();return true;}
  @Override public boolean performClick(){super.performClick();return true;}
 }
