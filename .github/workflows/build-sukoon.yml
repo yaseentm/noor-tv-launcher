@@ -2,7 +2,7 @@ name: Build Sukoon TV APK
 on:
   workflow_dispatch:
   push:
-    branches: [sukoon-final]
+    branches: [main, sukoon-final]
     paths:
       - 'Sukoon/**'
 permissions:
