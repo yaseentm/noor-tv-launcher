@@ -14,10 +14,17 @@ public final class MishkatView extends View {
  private void loadPhoto(){
   if(photoLoading)return;photoLoading=true;final int requested=scene;
   photoExecutor.execute(()->{
-   Bitmap loaded=null;HttpURLConnection conn=null;
-   try{URL u=new URL(photoUrls[requested%photoUrls.length]);conn=(HttpURLConnection)u.openConnection();conn.setConnectTimeout(12000);conn.setReadTimeout(18000);conn.setInstanceFollowRedirects(true);conn.setRequestProperty("User-Agent","MishkatAndroidTV/1.0");conn.connect();try(InputStream in=new BufferedInputStream(conn.getInputStream())){BitmapFactory.Options opts=new BitmapFactory.Options();opts.inPreferredConfig=Bitmap.Config.RGB_565;loaded=BitmapFactory.decodeStream(in,null,opts);}}
-   catch(Exception ignored){}finally{if(conn!=null)conn.disconnect();}
-   final Bitmap result=loaded;post(()->{photoLoading=false;if(result!=null){if(photo!=null&&!photo.isRecycled())photo.recycle();photo=result;}invalidate();});
+   Bitmap loaded=null;HttpURLConnection conn=null;File cache=new File(getContext().getCacheDir(),"mishkat_wallpaper_"+requested+".jpg");
+   try{
+    if(cache.isFile()&&cache.length()>12000)loaded=BitmapFactory.decodeFile(cache.getAbsolutePath());
+    if(loaded==null){
+     URL u=new URL(photoUrls[requested%photoUrls.length]);conn=(HttpURLConnection)u.openConnection();conn.setConnectTimeout(12000);conn.setReadTimeout(18000);conn.setInstanceFollowRedirects(true);conn.setRequestProperty("User-Agent","MishkatAndroidTV/1.0");conn.connect();
+     ByteArrayOutputStream bytes=new ByteArrayOutputStream();try(InputStream in=new BufferedInputStream(conn.getInputStream())){byte[] buf=new byte[16384];int n;while((n=in.read(buf))!=-1)bytes.write(buf,0,n);}
+     byte[] data=bytes.toByteArray();if(data.length>12000){File tmp=new File(cache.getAbsolutePath()+".tmp");try(FileOutputStream out=new FileOutputStream(tmp)){out.write(data);out.flush();}if(tmp.renameTo(cache)){}}
+     loaded=BitmapFactory.decodeByteArray(data,0,data.length);
+    }
+   }catch(Exception ignored){}finally{if(conn!=null)conn.disconnect();}
+   final Bitmap result=loaded;post(()->{photoLoading=false;if(result!=null){if(photo!=null&&!photo.isRecycled())photo.recycle();photo=result;}invalidate();if(requested!=scene)loadPhoto();});
   });
  }
  private void scene(Canvas c){
