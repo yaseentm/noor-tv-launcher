@@ -89,11 +89,11 @@ public final class MishkatView extends View {
  private void prayers(Canvas c){
   int[] slots=prayerSlots();String[] names={"الفجر","الظهر","العصر","المغرب","العشاء"};
   // Previous and next-upcoming prayers are deliberately quieter and smaller.
-  drawPrayerCard(c,slots[0],names,300,684,260,108,false,-1);
-  drawPrayerCard(c,slots[1],names,610,662,380,132,true,slots[1]);
-  drawPrayerCard(c,slots[2],names,1040,684,260,108,false,-1);
+  drawPrayerCard(c,slots[0],names,300,684,260,108,false,"الصلاة السابقة");
+  drawPrayerCard(c,slots[1],names,610,662,380,132,true,"الصلاة القادمة");
+  drawPrayerCard(c,slots[2],names,1040,684,260,108,false,"الصلاة التالية");
  }
- private void drawPrayerCard(Canvas c,int index,String[] names,float x,float y,float w,float h,boolean highlighted,int nextIndex){
+ private void drawPrayerCard(Canvas c,int index,String[] names,float x,float y,float w,float h,boolean highlighted,String subtitle){
   float r=highlighted?34:30;
   p.setShader(new LinearGradient(x,y,x+w,y+h,highlighted?new int[]{0xB84D4A43,0x995A5147,0x88505A68}:new int[]{0x66333E52,0x55303B4E,0x44303A4B},null,Shader.TileMode.CLAMP));
   p.setStyle(Paint.Style.FILL);p.setShadowLayer(highlighted?30:16,0,8,highlighted?0x66E9B967:0x66020A18);c.drawRoundRect(x,y,x+w,y+h,r,r,p);p.clearShadowLayer();p.setShader(null);
@@ -101,9 +101,9 @@ public final class MishkatView extends View {
   t.setTextAlign(Paint.Align.CENTER);t.setTypeface(noorBold);t.setTextSize(highlighted?31:24);t.setColor(highlighted?0xFFFFD98A:0xD8E8EDF5);c.drawText(names[index],x+w/2,y+(highlighted?43:37),t);
   t.setTypeface(clockTypeface);t.setTextSize(highlighted?30:22);t.setColor(highlighted?Color.WHITE:0xBBDDE3EB);c.drawText(prayer[index],x+w/2,y+(highlighted?83:69),t);
   if(highlighted){
-   t.setTypeface(noorLight);t.setTextSize(16);t.setColor(0xFFFFD990);c.drawText("الصلاة القادمة",x+w/2,y+111,t);
+   t.setTypeface(noorLight);t.setTextSize(16);t.setColor(0xFFFFD990);c.drawText(subtitle,x+w/2,y+111,t);
   }else{
-   t.setTypeface(noorLight);t.setTextSize(14);t.setColor(0x99DCE4EE);c.drawText(index==(nextIndex+4)%5?"السابقة":"التالية",x+w/2,y+91,t);
+   t.setTypeface(noorLight);t.setTextSize(14);t.setColor(0x99DCE4EE);c.drawText(subtitle,x+w/2,y+91,t);
   }
  }
  private void bottom(Canvas c){int[] x={682,800,918};for(int i=0;i<3;i++){glass(c,x[i]-39,783,x[i]+39,861,40);t.setTextAlign(Paint.Align.CENTER);t.setTextSize(42);t.setColor(Color.WHITE);t.setTypeface(Typeface.create("sans-serif",0));if(i==0)book(c,x[i],822,.62f);else if(i==1){p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(3);c.drawCircle(x[i],821,15,p);c.drawCircle(x[i],821,5,p);p.setStyle(Paint.Style.FILL);}else{c.drawCircle(x[i],811,9,p);p.setColor(Color.WHITE);c.drawOval(x[i]-15,821,x[i]+15,846,p);}}}
