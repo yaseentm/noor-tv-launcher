@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources><style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
- <item name="android:fontFamily">sans</item><item name="android:colorAccent">#DDB36B</item>
- <item name="android:navigationBarColor">#0C1726</item><item name="android:statusBarColor">#0C1726</item>
+ <item name="android:fontFamily">sans</item><item name="android:colorAccent">#C9A879</item>
+ <item name="android:navigationBarColor">#09272B</item><item name="android:statusBarColor">#0C1726</item>
  <item name="android:windowFullscreen">true</item>
 </style></resources>
