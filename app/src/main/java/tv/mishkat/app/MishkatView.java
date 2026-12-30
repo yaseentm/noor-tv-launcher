@@ -10,7 +10,7 @@ public final class MishkatView extends View {
  void setPrayerTimes(String[] a){if(a!=null&&a.length>=5){int[] order={4,0,1,2,3};for(int i=0;i<5;i++)prayer[i]=fmt(a[order[i]]);}invalidate();}
  private String fmt(String s){try{String[] a=s.split(":");int h=Integer.parseInt(a[0]),m=Integer.parseInt(a[1]);return String.format(Locale.US,"%d:%02d %s",h%12==0?12:h%12,m,h>=12?"PM":"AM");}catch(Exception e){return s;}}
  void setRecitation(String s,String q,String v,String[] w,int a,boolean pl){surah=s;reciter=q;status=v;verse=w==null||w.length==0?new String[]{"بانتظار التلاوة"}:w;active=a;playing=pl;invalidate();}
- @Override protected void onDraw(Canvas c){super.onDraw(c);c.save();float scale=Math.min(getWidth()/1600f,getHeight()/900f);c.translate((getWidth()-1600f*scale)/2f,(getHeight()-900f*scale)/2f);c.scale(scale,scale);if(System.currentTimeMillis()-sceneChangedAt>300000L){scene=(scene+1)%3;sceneChangedAt=System.currentTimeMillis();}scene(c);clock(c);top(c);player(c);dua(c);prayers(c);bottom(c);drawFocus(c);c.restore();postInvalidateDelayed(32);}
+ @Override protected void onDraw(Canvas c){super.onDraw(c);c.save();float scale=Math.min(getWidth()/1600f,getHeight()/900f);c.translate((getWidth()-1600f*scale)/2f,(getHeight()-900f*scale)/2f);c.scale(scale,scale);if(System.currentTimeMillis()-sceneChangedAt>300000L){scene=(scene+1)%3;sceneChangedAt=System.currentTimeMillis();}scene(c);clock(c);foreground(c);top(c);player(c);dua(c);prayers(c);bottom(c);drawFocus(c);c.restore();postInvalidateDelayed(32);}
  // Photo-first scene: the wallpaper is decoded from assets and scaled with center-crop for TV aspect ratios.
  private void scene(Canvas c){
   if(wallpaper!=null&&!wallpaper.isRecycled()){
